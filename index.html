@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Munsyarian Monal — Glamping Survey</title>
+<meta property="og:title" content="Munsyarian Monal — Help Design India's First Monal Conservation Glamping">
+<meta property="og:description" content="3-minute survey. Choose your ideal Himalayan package. Anonymous. No login.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:       #0C1A3A;
+  --navy-mid:   #152550;
+  --navy-card:  #1A2F5E;
+  --gold:       #C9A84C;
+  --gold-light: #E2C26E;
+  --gold-pale:  #F5E9C4;
+  --gold-dim:   #7A6125;
+  --cream:      #FDF6E8;
+  --forest:     #1A4D2E;
+  --sage:       #3A7A52;
+  --teal:       #1D9E8C;
+  --white:      #FFFFFF;
+  --border-gold: rgba(201,168,76,0.35);
+  --border-gold-strong: rgba(201,168,76,0.65);
+  --text-cream: #EDE0C4;
+  --text-muted: rgba(237,224,196,0.6);
+  --radius: 14px;
+  --radius-sm: 9px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Crimson Pro',Georgia,serif;
+  background:var(--navy);
+  color:var(--cream);
+  min-height:100vh;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(201,168,76,.07) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 100%, rgba(26,77,46,.25) 0%, transparent 60%);
+}
+
+/* ── ORNAMENTAL LINES ───────────────────────────────────── */
+.ornament{
+  display:flex;align-items:center;gap:12px;
+  color:var(--gold);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  margin:0 auto;width:fit-content;
+}
+.ornament::before,.ornament::after{
+  content:'';flex:1;min-width:40px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+/* ── HERO ────────────────────────────────────────────────── */
+.hero{
+  position:relative;overflow:hidden;
+  padding:3rem 1.5rem 2.5rem;text-align:center;
+  border-bottom:1px solid var(--border-gold);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(12,26,58,0) 0%, rgba(12,26,58,.8) 100%),
+    radial-gradient(ellipse at 50% 30%, rgba(201,168,76,.12) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-mountain-bg{
+  position:absolute;bottom:0;left:0;right:0;height:120px;opacity:.08;
+}
+.logo-wrap{
+  position:relative;z-index:1;
+  margin:0 auto 1.75rem;
+  width:200px;height:200px;
+  filter:drop-shadow(0 8px 32px rgba(201,168,76,.35));
+  animation:logoIn .9s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes logoIn{from{opacity:0;transform:scale(.82) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.hero-tagline{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(22px,5vw,32px);font-weight:700;
+  color:var(--gold-light);letter-spacing:-.3px;
+  position:relative;z-index:1;
+  margin-bottom:.5rem;
+  text-shadow:0 2px 12px rgba(0,0,0,.5);
+}
+.hero-sub{
+  font-size:clamp(14px,3vw,16px);color:var(--text-cream);
+  line-height:1.6;max-width:440px;margin:0 auto .75rem;
+  font-style:italic;position:relative;z-index:1;
+}
+.badges{
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+  position:relative;z-index:1;margin-top:1rem;
+}
+.badge{
+  background:rgba(201,168,76,.12);border:1px solid var(--border-gold-strong);
+  border-radius:20px;padding:4px 14px;font-size:11px;
+  color:var(--gold-light);letter-spacing:.05em;font-family:'Crimson Pro',serif;
+}
+
+/* ── CONTAINER ───────────────────────────────────────────── */
+.container{max-width:620px;margin:0 auto;padding:2rem 1rem 4rem}
+
+/* ── PROGRESS ────────────────────────────────────────────── */
+.prog-wrap{margin-bottom:2rem;animation:fadeUp .5s ease both}
+.prog-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px}
+.prog-track{height:3px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold-dim),var(--gold));border-radius:3px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+
+/* ── CARD ────────────────────────────────────────────────── */
+.card{
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border-gold);
+  border-radius:var(--radius);
+  padding:1.75rem 1.5rem;
+  margin-bottom:1.25rem;
+  backdrop-filter:blur(8px);
+  animation:fadeUp .5s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.card-title{
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:600;color:var(--gold-light);
+  margin-bottom:.5rem;
+}
+.card-body{font-size:15px;color:var(--text-cream);line-height:1.65;margin-bottom:1.25rem}
+
+.info-row{display:flex;gap:10px;margin-bottom:.875rem;font-size:14px;color:var(--text-cream);line-height:1.5;align-items:flex-start}
+.info-dot{width:20px;text-align:center;flex-shrink:0;margin-top:1px;color:var(--gold)}
+
+/* ── FORM ELEMENTS ───────────────────────────────────────── */
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+@media(max-width:420px){.demo-grid{grid-template-columns:1fr}}
+label{
+  font-size:11px;color:var(--gold);letter-spacing:.1em;
+  text-transform:uppercase;display:block;margin-top:14px;margin-bottom:5px;
+}
+label:first-of-type{margin-top:0}
+select{
+  width:100%;padding:10px 12px;
+  background:rgba(255,255,255,.07);
+  border:1px solid var(--border-gold);border-radius:var(--radius-sm);
+  color:var(--cream);font-size:14px;font-family:'Crimson Pro',serif;
+  outline:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A84C' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+  padding-right:34px;cursor:pointer;transition:border-color .2s;
+}
+select:focus{border-color:var(--gold)}
+select option{background:var(--navy-card);color:var(--cream)}
+
+/* ── TASK ────────────────────────────────────────────────── */
+.task-title{
+  font-family:'Playfair Display',serif;
+  font-size:18px;font-weight:600;color:var(--gold-light);
+  margin-bottom:.3rem;
+}
+.task-sub{font-size:13px;color:var(--text-muted);margin-bottom:1.25rem;font-style:italic}
+
+.pkgs{display:flex;flex-direction:column;gap:12px;margin-bottom:1.25rem}
+@media(min-width:500px){.pkgs{flex-direction:row}}
+.pkg{
+  flex:1;border:1.5px solid var(--border-gold);
+  border-radius:var(--radius);padding:14px 14px 12px;
+  cursor:pointer;transition:all .25s cubic-bezier(.4,0,.2,1);
+  background:rgba(255,255,255,.03);position:relative;overflow:hidden;
+}
+.pkg::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,.06),transparent 70%);
+  opacity:0;transition:opacity .3s;
+}
+.pkg:hover{border-color:var(--gold);background:rgba(201,168,76,.06)}
+.pkg:hover::before{opacity:1}
+.pkg.sel{border-color:var(--gold);background:rgba(201,168,76,.1);box-shadow:0 0 0 1px var(--gold)}
+.pkg.sel::before{opacity:1}
+.pkg-lbl{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px;font-weight:500;
+}
+.pkg-ring{
+  width:20px;height:20px;border-radius:50%;
+  border:1.5px solid var(--border-gold-strong);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:transparent;transition:all .2s;flex-shrink:0;
+}
+.pkg.sel .pkg-ring{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.attr{display:flex;gap:9px;margin-bottom:7px;align-items:flex-start}
+.attr-icon{font-size:13px;flex-shrink:0;width:18px;text-align:center;margin-top:2px}
+.attr-key{font-size:10px;color:var(--text-muted);display:block;line-height:1;margin-bottom:1px;letter-spacing:.04em}
+.attr-val{font-size:12.5px;color:var(--text-cream);line-height:1.3;font-weight:500}
+.attr-val.price{color:var(--gold-light);font-size:15px;font-family:'Playfair Display',serif}
+.choose-btn{
+  width:100%;margin-top:10px;padding:8px;
+  border-radius:var(--radius-sm);border:1px solid var(--border-gold);
+  background:transparent;color:var(--gold);
+  font-size:12px;font-family:'Crimson Pro',serif;letter-spacing:.06em;
+  cursor:pointer;transition:all .2s;text-transform:uppercase;
+}
+.pkg.sel .choose-btn{background:var(--gold);color:var(--navy);font-weight:600;border-color:var(--gold)}
+
+/* ── BUTTON ──────────────────────────────────────────────── */
+.btn{
+  width:100%;padding:14px;border-radius:var(--radius-sm);
+  border:1.5px solid var(--gold);
+  background:linear-gradient(135deg,var(--gold-dim) 0%,var(--gold) 100%);
+  color:var(--navy);font-size:15px;font-family:'Playfair Display',serif;
+  font-weight:700;cursor:pointer;letter-spacing:.03em;
+  transition:all .2s;box-shadow:0 4px 20px rgba(201,168,76,.25);
+}
+.btn:hover{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-light) 100%);box-shadow:0 6px 28px rgba(201,168,76,.4);transform:translateY(-1px)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn-ghost{
+  background:transparent;color:var(--gold);
+  box-shadow:none;margin-top:10px;font-size:14px;
+}
+.btn-ghost:hover{background:rgba(201,168,76,.08);box-shadow:none;transform:none}
+
+/* ── DONE ────────────────────────────────────────────────── */
+.done-logo{width:120px;height:120px;margin:0 auto 1.25rem;display:block;filter:drop-shadow(0 4px 16px rgba(201,168,76,.4))}
+.done-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--gold-light);text-align:center;margin-bottom:.5rem}
+.done-sub{font-size:15px;color:var(--text-cream);text-align:center;line-height:1.6;margin-bottom:1.5rem;font-style:italic}
+.share-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.sh-btn{
+  padding:9px 18px;border-radius:8px;font-size:13px;
+  font-family:'Crimson Pro',serif;font-weight:500;cursor:pointer;
+  text-decoration:none;border:none;display:inline-flex;align-items:center;gap:6px;
+  transition:all .2s;
+}
+.sh-x{background:#000;color:#fff}
+.sh-wa{background:#25D366;color:#fff}
+.sh-cp{background:rgba(201,168,76,.15);color:var(--gold);border:1px solid var(--border-gold)}
+.sh-btn:hover{transform:translateY(-1px);opacity:.9}
+
+.err{font-size:12px;color:#E8A87C;margin-top:6px;display:none;letter-spacing:.03em}
+
+footer{
+  text-align:center;font-size:12px;color:var(--text-muted);
+  padding:1.5rem 1rem;border-top:1px solid var(--border-gold);
+  margin-top:1rem;letter-spacing:.05em;
+}
+footer span{color:var(--gold-dim)}
+</style>
+</head>
+<body>
+
+<!-- ── HERO ─────────────────────────────────────────────────────────── -->
+<div class="hero">
+  <!-- SVG LOGO (exact recreation of uploaded logo) -->
+  <div class="logo-wrap">
+    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+      <defs>
+        <clipPath id="cc"><circle cx="200" cy="200" r="183"/></clipPath>
+        <radialGradient id="skyG" cx="50%" cy="30%" r="60%">
+          <stop offset="0%" stop-color="#E8D5A0"/>
+          <stop offset="40%" stop-color="#B8C8E0"/>
+          <stop offset="100%" stop-color="#7BA0C0"/>
+        </radialGradient>
+        <radialGradient id="sunG" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFF5C0" stop-opacity="1"/>
+          <stop offset="100%" stop-color="#FFD060" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="meadowG" cx="50%" cy="0%" r="100%">
+          <stop offset="0%" stop-color="#5A9E4A"/>
+          <stop offset="100%" stop-color="#2E6B30"/>
+        </radialGradient>
+        <linearGradient id="mtnG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#D4C080"/>
+          <stop offset="50%" stop-color="#B09050"/>
+          <stop offset="100%" stop-color="#8C7040"/>
+        </linearGradient>
+        <linearGradient id="mtn2G" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C0D8E8"/>
+          <stop offset="60%" stop-color="#9EB8CC"/>
+          <stop offset="100%" stop-color="#7A9AB0"/>
+        </linearGradient>
+        <linearGradient id="bannerG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1A2E5C"/>
+          <stop offset="100%" stop-color="#0C1A3A"/>
+        </linearGradient>
+        <linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E8C86A"/>
+          <stop offset="30%" stop-color="#C9A84C"/>
+          <stop offset="60%" stop-color="#F0D880"/>
+          <stop offset="100%" stop-color="#C9A84C"/>
+        </linearGradient>
+        <!-- Monal feather gradients -->
+        <linearGradient id="headG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1ABCA0"/>
+          <stop offset="100%" stop-color="#0E7A6A"/>
+        </linearGradient>
+        <linearGradient id="neckG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#D04020"/>
+          <stop offset="100%" stop-color="#A03010"/>
+        </linearGradient>
+        <linearGradient id="backG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#5040C0"/>
+          <stop offset="100%" stop-color="#3020A0"/>
+        </linearGradient>
+        <linearGradient id="wingG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2090C0"/>
+          <stop offset="50%" stop-color="#1A6EA0"/>
+          <stop offset="100%" stop-color="#1A50A0"/>
+        </linearGradient>
+        <linearGradient id="bellyG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3050A0"/>
+          <stop offset="100%" stop-color="#1A2878"/>
+        </linearGradient>
+        <linearGradient id="tailG" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#C04010"/>
+          <stop offset="50%" stop-color="#E06020"/>
+          <stop offset="100%" stop-color="#F08820"/>
+        </linearGradient>
+        <linearGradient id="greenW" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#40C880"/>
+          <stop offset="100%" stop-color="#20A060"/>
+        </linearGradient>
+      </defs>
+
+      <!-- BACKGROUND CIRCLE -->
+      <circle cx="200" cy="200" r="183" fill="url(#skyG)"/>
+
+      <!-- CLIPPED CONTENT -->
+      <g clip-path="url(#cc)">
+        <!-- Sky fill -->
+        <rect x="17" y="17" width="366" height="366" fill="url(#skyG)"/>
+
+        <!-- Sun glow -->
+        <circle cx="200" cy="85" r="55" fill="url(#sunG)" opacity=".85"/>
+
+        <!-- Sun rays -->
+        <g stroke="#FFD060" stroke-width="1.5" opacity=".55">
+          <line x1="200" y1="42" x2="200" y2="18"/>
+          <line x1="220" y1="46" x2="232" y2="24"/>
+          <line x1="237" y1="58" x2="254" y2="42"/>
+          <line x1="244" y1="76" x2="266" y2="68"/>
+          <line x1="180" y1="46" x2="168" y2="24"/>
+          <line x1="163" y1="58" x2="146" y2="42"/>
+          <line x1="156" y1="76" x2="134" y2="68"/>
+        </g>
+
+        <!-- Background mountains (blue-grey, distant) -->
+        <polygon points="30,215 90,130 150,215" fill="url(#mtn2G)" opacity=".7"/>
+        <polygon points="100,215 170,115 240,215" fill="url(#mtn2G)" opacity=".65"/>
+        <polygon points="180,215 260,105 340,215" fill="url(#mtn2G)" opacity=".7"/>
+        <polygon points="280,215 350,130 390,215" fill="url(#mtn2G)" opacity=".65"/>
+        <!-- snow caps -->
+        <polygon points="90,130 103,158 77,158" fill="#E8EFF5" opacity=".8"/>
+        <polygon points="170,115 185,148 155,148" fill="#E8EFF5" opacity=".9"/>
+        <polygon points="260,105 278,142 242,142" fill="#F0F5F8" opacity=".9"/>
+        <polygon points="350,130 363,158 337,158" fill="#E8EFF5" opacity=".8"/>
+
+        <!-- Foreground golden mountains (Panchachuli) -->
+        <polygon points="60,240 130,145 200,240" fill="url(#mtnG)"/>
+        <polygon points="120,240 200,125 280,240" fill="url(#mtnG)" opacity=".95"/>
+        <polygon points="200,240 275,148 350,240" fill="url(#mtnG)"/>
+        <!-- Snow / light peaks -->
+        <polygon points="130,145 144,175 116,175" fill="#F5EDCC" opacity=".9"/>
+        <polygon points="200,125 216,165 184,165" fill="#FFF5E0" opacity=".95"/>
+        <polygon points="275,148 289,178 261,178" fill="#F5EDCC" opacity=".9"/>
+
+        <!-- Meadow -->
+        <ellipse cx="200" cy="285" rx="200" ry="80" fill="url(#meadowG)"/>
+        <rect x="17" y="275" width="366" height="120" fill="#3A7A38"/>
+
+        <!-- Meadow grass tufts -->
+        <rect x="17" y="265" width="366" height="20" fill="#4A9048" rx="10"/>
+
+        <!-- PINE TREES — Left cluster -->
+        <g fill="#1E4A28" opacity=".92">
+          <polygon points="55,270 75,220 95,270"/>
+          <polygon points="50,265 75,200 100,265"/>
+          <polygon points="42,270 67,225 92,270"/>
+          <polygon points="85,275 100,235 115,275"/>
+          <polygon points="28,270 52,228 76,270"/>
+        </g>
+        <!-- Pine trunks left -->
+        <g fill="#4A3010">
+          <rect x="70" y="268" width="9" height="18"/>
+          <rect x="90" y="270" width="8" height="16"/>
+          <rect x="46" y="268" width="8" height="18"/>
+        </g>
+
+        <!-- PINE TREES — Right cluster -->
+        <g fill="#1E4A28" opacity=".92">
+          <polygon points="295,270 315,220 335,270"/>
+          <polygon points="290,265 315,200 340,265"/>
+          <polygon points="308,275 323,235 338,275"/>
+          <polygon points="318,270 343,225 368,270"/>
+          <polygon points="305,268 328,230 352,268"/>
+        </g>
+        <!-- Pine trunks right -->
+        <g fill="#4A3010">
+          <rect x="310" y="268" width="9" height="18"/>
+          <rect x="330" y="270" width="8" height="16"/>
+          <rect x="346" y="268" width="8" height="18"/>
+        </g>
+
+        <!-- GEODESIC DOMES -->
+        <!-- Dome 1 -->
+        <g transform="translate(118,238)">
+          <ellipse cx="0" cy="32" rx="32" ry="10" fill="#2E5A28" opacity=".6"/>
+          <path d="M-28,32 Q-28,0 0,-12 Q28,0 28,32 Z" fill="#D0DDE8" stroke="#A0B0C0" stroke-width=".8"/>
+          <path d="M-28,32 Q-14,8 0,-12 Q14,8 28,32" fill="none" stroke="#90A8B8" stroke-width=".6"/>
+          <path d="M-28,20 Q0,10 28,20" fill="none" stroke="#90A8B8" stroke-width=".6"/>
+          <path d="M-22,10 Q0,2 22,10" fill="none" stroke="#90A8B8" stroke-width=".6"/>
+          <rect x="-6" y="28" width="12" height="6" fill="#8090A8" rx="1"/>
+        </g>
+        <!-- Dome 2 (smaller, behind) -->
+        <g transform="translate(162,244)">
+          <ellipse cx="0" cy="24" rx="24" ry="7" fill="#2E5A28" opacity=".5"/>
+          <path d="M-20,24 Q-20,4 0,-8 Q20,4 20,24 Z" fill="#D8E5EE" stroke="#A8B8C8" stroke-width=".7"/>
+          <path d="M-20,24 Q-10,6 0,-8 Q10,6 20,24" fill="none" stroke="#98A8B8" stroke-width=".5"/>
+          <path d="M-20,15 Q0,7 20,15" fill="none" stroke="#98A8B8" stroke-width=".5"/>
+        </g>
+
+        <!-- RHODODENDRON flowers — Left -->
+        <g transform="translate(72,262)">
+          <circle cx="-18" cy="-2" r="7" fill="#C04090" opacity=".9"/>
+          <circle cx="-10" cy="-9" r="6" fill="#D050A0" opacity=".85"/>
+          <circle cx="-2" cy="-5" r="7" fill="#B83080" opacity=".9"/>
+          <circle cx="-24" cy="-10" r="5" fill="#E060B0" opacity=".8"/>
+          <circle cx="-16" cy="-15" r="5.5" fill="#C83898" opacity=".85"/>
+          <!-- Petals detail -->
+          <circle cx="-18" cy="-2" r="3" fill="#F080C0" opacity=".6"/>
+          <circle cx="-2" cy="-5" r="3" fill="#F090C8" opacity=".6"/>
+          <!-- Leaves -->
+          <ellipse cx="-8" cy="2" rx="8" ry="4" fill="#1E6030" transform="rotate(-20,-8,2)"/>
+          <ellipse cx="-22" cy="0" rx="7" ry="3.5" fill="#245535" transform="rotate(15,-22,0)"/>
+        </g>
+
+        <!-- RHODODENDRON flowers — Right -->
+        <g transform="translate(302,262)">
+          <circle cx="18" cy="-2" r="7" fill="#C04090" opacity=".9"/>
+          <circle cx="10" cy="-9" r="6" fill="#D050A0" opacity=".85"/>
+          <circle cx="2" cy="-5" r="7" fill="#B83080" opacity=".9"/>
+          <circle cx="24" cy="-10" r="5" fill="#E060B0" opacity=".8"/>
+          <circle cx="16" cy="-15" r="5.5" fill="#C83898" opacity=".85"/>
+          <circle cx="18" cy="-2" r="3" fill="#F080C0" opacity=".6"/>
+          <circle cx="2" cy="-5" r="3" fill="#F090C8" opacity=".6"/>
+          <ellipse cx="8" cy="2" rx="8" ry="4" fill="#1E6030" transform="rotate(20,8,2)"/>
+          <ellipse cx="22" cy="0" rx="7" ry="3.5" fill="#245535" transform="rotate(-15,22,0)"/>
+        </g>
+
+        <!-- ═══ HIMALAYAN MONAL BIRD ═══ -->
+        <g transform="translate(200,145)">
+          <!-- TAIL — reddish-orange, sweeps down-left -->
+          <path d="M 10,100 Q -20,145 -30,168 Q -10,158 15,148 Q 30,165 25,180 Q 45,162 40,140 Q 55,155 50,130 Q 35,118 10,100 Z" fill="url(#tailG)"/>
+          <!-- Tail feather tips -->
+          <path d="M-30,168 Q-40,178 -32,185 Q-20,175 -25,165Z" fill="#D06018"/>
+          <path d="M25,180 Q22,192 35,188 Q34,175 28,172Z" fill="#D06018"/>
+          <path d="M50,130 Q62,128 60,140 Q52,142 48,134Z" fill="#E07020"/>
+
+          <!-- BODY / BELLY — deep blue-purple -->
+          <ellipse cx="8" cy="80" rx="42" ry="52" fill="url(#bellyG)" transform="rotate(-8,8,80)"/>
+
+          <!-- WING — iridescent teal-blue -->
+          <path d="M -30,55 Q -55,80 -52,110 Q -40,125 -15,120 Q 10,115 20,95 Q 30,75 20,55 Q 5,40 -30,55 Z" fill="url(#wingG)"/>
+          <!-- Wing feather lines -->
+          <path d="M-48,95 Q-25,88 8,95" fill="none" stroke="#1A8CB8" stroke-width=".8" opacity=".6"/>
+          <path d="M-50,108 Q-26,102 5,108" fill="none" stroke="#1A8CB8" stroke-width=".8" opacity=".6"/>
+          <path d="M-44,82 Q-22,76 10,82" fill="none" stroke="#1A8CB8" stroke-width=".8" opacity=".6"/>
+
+          <!-- BACK / UPPER — metallic green/purple shimmer -->
+          <path d="M -5,20 Q 30,15 45,45 Q 48,68 30,80 Q 15,85 -5,75 Q -20,60 -22,40 Q -15,22 -5,20 Z" fill="#4A28B0"/>
+          <!-- Iridescent shimmer on back -->
+          <path d="M 5,22 Q 35,20 44,48" fill="none" stroke="#60E0C0" stroke-width="1.5" opacity=".5"/>
+          <path d="M 10,30 Q 38,30 46,55" fill="none" stroke="#80C0E0" stroke-width="1" opacity=".4"/>
+
+          <!-- NECK — copper-red -->
+          <path d="M 20,-15 Q 38,-5 40,18 Q 38,35 25,38 Q 10,35 5,20 Q 2,5 20,-15 Z" fill="url(#neckG)"/>
+          <!-- Neck shimmer -->
+          <path d="M 22,-10 Q 36,2 38,20" fill="none" stroke="#FF8060" stroke-width="1.2" opacity=".4"/>
+
+          <!-- HEAD — metallic teal-green -->
+          <ellipse cx="22" cy="-28" rx="22" ry="18" fill="url(#headG)" transform="rotate(-10,22,-28)"/>
+          <!-- Head shimmer -->
+          <ellipse cx="18" cy="-32" rx="14" ry="10" fill="#30E0C0" opacity=".25" transform="rotate(-10,18,-32)"/>
+
+          <!-- CREST — distinctive green spatula feathers -->
+          <g stroke="#10A080" fill="none" stroke-linecap="round">
+            <path d="M 22,-46 Q 18,-68 14,-80" stroke-width="2"/>
+            <circle cx="14" cy="-81" r="4" fill="#10C090" stroke="none"/>
+            <path d="M 25,-47 Q 24,-70 22,-82" stroke-width="2"/>
+            <circle cx="22" cy="-83" r="4" fill="#10C090" stroke="none"/>
+            <path d="M 28,-46 Q 30,-68 32,-78" stroke-width="2"/>
+            <circle cx="32" cy="-79" r="4" fill="#10C090" stroke="none"/>
+            <path d="M 18,-47 Q 12,-65 8,-74" stroke-width="1.5"/>
+            <circle cx="8" cy="-75" r="3.5" fill="#18B888" stroke="none"/>
+            <path d="M 32,-47 Q 36,-63 38,-72" stroke-width="1.5"/>
+            <circle cx="38" cy="-73" r="3.5" fill="#18B888" stroke="none"/>
+          </g>
+
+          <!-- BEAK -->
+          <path d="M 44,-30 Q 58,-28 60,-24 Q 56,-22 44,-26 Z" fill="#808878"/>
+          <path d="M 44,-26 Q 56,-24 57,-20 Q 52,-19 44,-23 Z" fill="#606868"/>
+
+          <!-- EYE -->
+          <circle cx="38" cy="-30" r="5.5" fill="#1A3020"/>
+          <circle cx="38" cy="-30" r="4" fill="#0A1A10"/>
+          <circle cx="40" cy="-32" r="1.5" fill="#F0F0F0"/>
+          <!-- Eye ring -->
+          <circle cx="38" cy="-30" r="6" fill="none" stroke="#40C880" stroke-width="1"/>
+
+          <!-- Wing highlight (iridescent sheen) -->
+          <path d="M -40,70 Q -35,65 -28,72" fill="none" stroke="#60E8C0" stroke-width="1.5" opacity=".6"/>
+          <path d="M -45,85 Q -40,80 -32,87" fill="none" stroke="#60D8F0" stroke-width="1.2" opacity=".5"/>
+        </g>
+
+        <!-- BANNER RIBBON -->
+        <path d="M 17,310 Q 17,380 200,380 Q 383,380 383,310 L 383,295 Q 383,370 200,370 Q 17,370 17,295 Z" fill="url(#bannerG)"/>
+        <path d="M 22,295 Q 22,362 200,362 Q 378,362 378,295 L 378,285 Q 378,358 200,358 Q 22,358 22,285 Z" fill="#0C1A3A"/>
+
+        <!-- Decorative banner edge line -->
+        <path d="M 30,296 Q 200,368 370,296" fill="none" stroke="url(#ringG)" stroke-width="1.2" opacity=".8"/>
+        <path d="M 35,285 Q 200,355 365,285" fill="none" stroke="url(#ringG)" stroke-width=".8" opacity=".5"/>
+
+        <!-- BANNER TEXT -->
+        <text x="200" y="322" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="22" font-weight="700" fill="url(#ringG)" letter-spacing="3">MUNSYARIAN</text>
+        <text x="200" y="348" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="22" font-weight="700" fill="url(#ringG)" letter-spacing="5">MONAL</text>
+        <!-- Small ornament line under text -->
+        <line x1="160" y1="352" x2="240" y2="352" stroke="url(#ringG)" stroke-width=".8" opacity=".6"/>
+      </g>
+
+      <!-- OUTER GOLD RINGS -->
+      <circle cx="200" cy="200" r="188" fill="none" stroke="url(#ringG)" stroke-width="2.5" opacity=".4"/>
+      <circle cx="200" cy="200" r="183" fill="none" stroke="url(#ringG)" stroke-width="4"/>
+      <circle cx="200" cy="200" r="177" fill="none" stroke="url(#ringG)" stroke-width="1.2" opacity=".6"/>
+    </svg>
+  </div>
+
+  <h1 class="hero-tagline">India's First Monal Conservation Glamping</h1>
+  <p class="hero-sub">Help us design the ideal package for Munsiyari, Uttarakhand — home of the Himalayan Monal, with 60–80% sighting rates</p>
+  <div class="badges">
+    <span class="badge">3 minutes</span>
+    <span class="badge">6 choice tasks</span>
+    <span class="badge">100% anonymous</span>
+    <span class="badge">Eureka 2025 · EU2570556</span>
+  </div>
+
+  <!-- Mountain silhouette bg -->
+  <svg class="hero-mountain-bg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+    <polygon points="0,120 150,40 300,120" fill="#C9A84C"/>
+    <polygon points="200,120 400,20 600,120" fill="#C9A84C"/>
+    <polygon points="500,120 700,50 900,120" fill="#C9A84C"/>
+    <polygon points="800,120 1000,30 1200,120" fill="#C9A84C"/>
+  </svg>
+</div>
+
+<!-- ── MAIN ────────────────────────────────────────────────────────────── -->
+<div class="container">
+
+  <!-- PROGRESS (hidden on welcome) -->
+  <div class="prog-wrap" id="prog" style="display:none">
+    <div class="prog-meta"><span id="prog-lbl">Demographics</span><span id="prog-pct">0%</span></div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <!-- PAGE: WELCOME -->
+  <div id="pg-welcome">
+    <div class="card">
+      <div class="card-title">About this survey</div>
+      <div class="card-body">You'll evaluate 6 pairs of glamping packages and choose the one you'd actually book. There are no right or wrong answers — just your genuine preference.</div>
+      <div class="info-row"><span class="info-dot">◆</span><span>Munsiyari, Uttarakhand — at the base of the Panchachuli peaks, home of the iridescent Himalayan Monal (Uttarakhand's state bird)</span></div>
+      <div class="info-row"><span class="info-dot">◆</span><span>Completely anonymous. No personal data collected. Used only for package design research.</span></div>
+      <div class="info-row"><span class="info-dot">◆</span><span>Based on conjoint analysis methodology — the technique major travel brands use to design packages.</span></div>
+      <br>
+      <div class="ornament" style="margin-bottom:1.25rem">research survey</div>
+      <button class="btn" onclick="goPage('demo')">Begin Survey →</button>
+    </div>
+  </div>
+
+  <!-- PAGE: DEMOGRAPHICS -->
+  <div id="pg-demo" style="display:none">
+    <div class="card">
+      <div class="card-title">About you</div>
+      <div class="card-body" style="margin-bottom:1.25rem">A few quick questions to help us understand our guests.</div>
+      <div class="demo-grid" id="demo-form"></div>
+      <p class="err" id="demo-err">Please complete all fields to continue.</p>
+      <br>
+      <button class="btn" onclick="submitDemo()">Continue to Survey →</button>
+    </div>
+  </div>
+
+  <!-- PAGE: CHOICE TASKS -->
+  <div id="pg-task" style="display:none">
+    <div class="card" style="padding:1.25rem 1.5rem .5rem;margin-bottom:.75rem">
+      <div class="task-title" id="task-title">Which glamping package would you choose?</div>
+      <div class="task-sub" id="task-hint">Imagine you are planning a trip to Munsiyari. Which package would you actually book?</div>
+    </div>
+    <div class="pkgs" id="pkgs"></div>
+    <button class="btn" id="task-btn" onclick="nextTask()" disabled>Next →</button>
+  </div>
+
+  <!-- PAGE: DONE -->
+  <div id="pg-done" style="display:none">
+    <div class="card">
+      <svg class="done-logo" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="cc2"><circle cx="200" cy="200" r="183"/></clipPath>
+          <radialGradient id="sky2" cx="50%" cy="30%" r="60%">
+            <stop offset="0%" stop-color="#E8D5A0"/><stop offset="100%" stop-color="#7BA0C0"/>
+          </radialGradient>
+          <linearGradient id="ring2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E8C86A"/><stop offset="100%" stop-color="#C9A84C"/>
+          </linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="183" fill="url(#sky2)"/>
+        <g clip-path="url(#cc2)">
+          <rect x="17" y="17" width="366" height="366" fill="url(#sky2)"/>
+          <polygon points="60,240 130,145 200,240" fill="#C9A84C"/>
+          <polygon points="120,240 200,125 280,240" fill="#B89035"/>
+          <polygon points="200,240 275,148 350,240" fill="#C9A84C"/>
+          <rect x="17" y="268" width="366" height="120" fill="#2E6B30"/>
+          <text x="200" y="210" text-anchor="middle" font-family="Georgia,serif" font-size="52" fill="#1D9E75">✓</text>
+          <path d="M 22,295 Q 22,362 200,362 Q 378,362 378,295 L 378,285 Q 378,358 200,358 Q 22,358 22,285 Z" fill="#0C1A3A"/>
+          <text x="200" y="330" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="700" fill="url(#ring2)" letter-spacing="2">MUNSYARIAN MONAL</text>
+        </g>
+        <circle cx="200" cy="200" r="183" fill="none" stroke="url(#ring2)" stroke-width="4"/>
+      </svg>
+      <div class="done-title">Thank you!</div>
+      <div class="done-sub">Your preferences have been recorded. You're helping shape India's first Monal conservation glamping experience — where every stay funds the Himalayan Monal's future.</div>
+      <div class="ornament" style="margin-bottom:1.25rem">spread the word</div>
+      <div class="share-row">
+        <a class="sh-btn sh-x" id="sh-x" href="#" target="_blank">𝕏 Share on X</a>
+        <a class="sh-btn sh-wa" id="sh-wa" href="#" target="_blank">WhatsApp</a>
+        <button class="sh-btn sh-cp" onclick="copyLink()">Copy link</button>
+      </div>
+    </div>
+    <button class="btn btn-ghost" onclick="retake()">Take survey again</button>
+  </div>
+
+</div>
+
+<footer>
+  <div class="ornament" style="margin-bottom:.75rem;font-size:10px">Munsyarian Monal</div>
+  <span>Eureka 2025 · EU2570556 · Munsiyari, Uttarakhand, India</span><br>
+  <span style="font-size:11px;margin-top:4px;display:block">Conjoint analysis methodology · Asia Pacific Journal of Tourism Research, Vol.22 Issue 12 (2017)</span>
+</footer>
+
+<script>
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbz5kd068WWYE--AoF093cZ6HsfYGSlwZJZ8q18EP1D-R-pdXiDBOjmbRi-N-eQMcxPWkA/exec';
+const ATTRS = [
+  {key:'acc',  label:'Accommodation',       icon:'🏕️', levels:['Standard Geodesic Dome','Premium Dome – Panchachuli View','Forest Eco-Cabin']},
+  {key:'wild', label:'Wildlife experience', icon:'🦚', levels:['Guided Monal Walk (sunrise)','Monal Photography Workshop','Self-guided Monal Trail']},
+  {key:'dur',  label:'Duration',            icon:'🗓️', levels:['1 night / 2 days','2 nights / 3 days','3 nights / 4 days']},
+  {key:'meal', label:'Meals',               icon:'🍽️', levels:['Breakfast only','All meals – farm-to-table','No meals included']},
+  {key:'trek', label:'Trekking',            icon:'🥾', levels:['Not included','Half-day easy trek','Full-day moderate trek']},
+  {key:'price',label:'Price per person',    icon:'💰', levels:['₹4,500','₹7,500','₹11,000']},
+];
+const TASKS = [
+  [{acc:0,wild:0,dur:0,meal:0,trek:0,price:0},{acc:1,wild:1,dur:1,meal:1,trek:1,price:1},{acc:2,wild:2,dur:2,meal:2,trek:2,price:2}],
+  [{acc:1,wild:0,dur:2,meal:2,trek:1,price:0},{acc:2,wild:1,dur:0,meal:0,trek:2,price:1},{acc:0,wild:2,dur:1,meal:1,trek:0,price:2}],
+  [{acc:2,wild:0,dur:1,meal:1,trek:2,price:0},{acc:0,wild:1,dur:2,meal:2,trek:0,price:1},{acc:1,wild:2,dur:0,meal:0,trek:1,price:2}],
+  [{acc:0,wild:0,dur:1,meal:2,trek:1,price:1},{acc:1,wild:2,dur:2,meal:0,trek:0,price:0},{acc:2,wild:1,dur:0,meal:1,trek:2,price:2}],
+  [{acc:1,wild:1,dur:0,meal:2,trek:0,price:0},{acc:2,wild:2,dur:1,meal:0,trek:1,price:1},{acc:0,wild:0,dur:2,meal:1,trek:2,price:2}],
+  [{acc:2,wild:1,dur:2,meal:0,trek:0,price:1},{acc:0,wild:2,dur:0,meal:1,trek:1,price:0},{acc:1,wild:0,dur:1,meal:2,trek:2,price:2}],
+];
+const DEMO_QS = [
+  {id:'age',   label:'Age group',            opts:['18–24','25–34','35–44','45–54','55+']},
+  {id:'city',  label:'Home city',            opts:['Mumbai','Delhi','Bangalore','Pune','Chennai','Hyderabad','Other metro','Tier 2 city']},
+  {id:'freq',  label:'Travel frequency',     opts:['1–2 trips/year','3–4 trips/year','5+ trips/year']},
+  {id:'budget',label:'Nature trip budget',   opts:['Under ₹5,000','₹5,000–₹10,000','₹10,000–₹20,000','Above ₹20,000']},
+  {id:'group', label:'Usually travel as',    opts:['Solo','Couple','Friends group','Family','Corporate group']},
+  {id:'prio',  label:'Top booking priority', opts:['Price','Experience quality','Wildlife / nature','Comfort','Sustainability']},
+];
+
+let taskIdx=0, choices=[], demo={}, sel=null;
+
+function goPage(id){
+  ['welcome','demo','task','done'].forEach(p=>{
+    document.getElementById('pg-'+p).style.display = p===id?'':'none';
+  });
+  const prog = document.getElementById('prog');
+  if(prog) prog.style.display = id==='welcome'?'none':'';
+  updateProg(id);
+}
+
+function updateProg(id){
+  const pcts={demo:12,task:15+(taskIdx/6*78),done:100};
+  const lbls={demo:'Your background',task:`Task ${taskIdx+1} of 6`,done:'Complete'};
+  const f=document.getElementById('prog-fill');
+  const l=document.getElementById('prog-lbl');
+  const p=document.getElementById('prog-pct');
+  if(f) f.style.width=(pcts[id]||0)+'%';
+  if(l) l.textContent=lbls[id]||'';
+  if(p) p.textContent=Math.round(pcts[id]||0)+'%';
+}
+
+function renderDemo(){
+  const f=document.getElementById('demo-form');
+  f.innerHTML=DEMO_QS.map(q=>`
+    <div>
+      <label for="${q.id}">${q.label}</label>
+      <select id="${q.id}">
+        <option value="">Select…</option>
+        ${q.opts.map(o=>`<option value="${o}">${o}</option>`).join('')}
+      </select>
+    </div>`).join('');
+}
+
+function submitDemo(){
+  const missing=DEMO_QS.filter(q=>!document.getElementById(q.id)?.value);
+  const err=document.getElementById('demo-err');
+  if(missing.length){if(err)err.style.display='';return;}
+  if(err)err.style.display='none';
+  demo={};
+  DEMO_QS.forEach(q=>{demo[q.id]=document.getElementById(q.id).value;});
+  taskIdx=0;choices=[];sel=null;
+  goPage('task');
+  renderTask();
+}
+
+function renderTask(){
+  updateProg('task');
+  const profiles=TASKS[taskIdx];
+  const btn=document.getElementById('task-btn');
+  if(btn){btn.disabled=true;btn.textContent=taskIdx<5?'Next →':'Submit ✓';}
+  sel=null;
+  document.querySelectorAll('.pkg').forEach(c=>c.classList.remove('sel'));
+  const el=document.getElementById('pkgs');
+  if(!el) return;
+  el.innerHTML=profiles.map((p,pi)=>{
+    const letter=String.fromCharCode(65+pi);
+    const attrs=ATTRS.map(a=>{
+      const isP=a.key==='price';
+      return `<div class="attr">
+        <span class="attr-icon">${a.icon}</span>
+        <div>
+          <span class="attr-key">${a.label}</span>
+          <span class="attr-val${isP?' price':''}">${a.levels[p[a.key]]}</span>
+        </div>
+      </div>`;
+    }).join('');
+    return `<div class="pkg" id="pk${pi}" onclick="pickPkg(${pi})">
+      <div class="pkg-lbl">Package ${letter}<div class="pkg-ring" id="pr${pi}">✓</div></div>
+      ${attrs}
+      <button class="choose-btn" onclick="pickPkg(${pi})">Select Package ${letter}</button>
+    </div>`;
+  }).join('');
+}
+
+function pickPkg(idx){
+  sel=idx;
+  document.querySelectorAll('.pkg').forEach((c,i)=>c.classList.toggle('sel',i===idx));
+  const btn=document.getElementById('task-btn');
+  if(btn) btn.disabled=false;
+}
+
+function nextTask(){
+  if(sel===null) return;
+  choices.push(sel);
+  if(taskIdx<5){taskIdx++;renderTask();}
+  else{submitSurvey();}
+}
+
+async function submitSurvey(){
+  goPage('done');
+  setShareLinks();
+  const payload={
+    timestamp:new Date().toISOString(),
+    choices:choices.join(','),
+    ...demo,
+    task1:choices[0],task2:choices[1],task3:choices[2],
+    task4:choices[3],task5:choices[4],task6:choices[5],
+  };
+  if(GAS_URL&&GAS_URL!=='YOUR_GOOGLE_APPS_SCRIPT_URL'){
+    try{await fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});}catch(e){}
+  }
+  try{
+    const s=JSON.parse(localStorage.getItem('mm_r')||'[]');
+    s.push(payload);localStorage.setItem('mm_r',JSON.stringify(s));
+  }catch(e){}
+}
+
+function setShareLinks(){
+  const url=window.location.href;
+  const msg=encodeURIComponent('I just helped design India\'s first Monal conservation glamping in Munsiyari 🦚 Take the 3-minute survey: '+url);
+  const sx=document.getElementById('sh-x');
+  const sw=document.getElementById('sh-wa');
+  if(sx) sx.href='https://twitter.com/intent/tweet?text='+msg;
+  if(sw) sw.href='https://wa.me/?text='+msg;
+}
+function copyLink(){navigator.clipboard?.writeText(window.location.href).then(()=>alert('Link copied!')).catch(()=>prompt('Copy:',window.location.href));}
+function retake(){taskIdx=0;choices=[];demo={};sel=null;goPage('welcome');}
+
+// INIT
+renderDemo();
+goPage('welcome');
+</script>
+
+<!--
+══════════════════════════════════════════════════════
+ SETUP INSTRUCTIONS (5 min, completely free)
+══════════════════════════════════════════════════════
+
+1. CREATE GOOGLE SHEET
+   sheets.google.com → New spreadsheet → name it "MM Survey"
+   Row 1 headers: timestamp | age | city | freq | budget | group | prio | task1 | task2 | task3 | task4 | task5 | task6 | choices
+
+2. GOOGLE APPS SCRIPT
+   Extensions → Apps Script → delete code → paste:
+
+   function doPost(e){
+     var d=JSON.parse(e.postData.contents);
+     SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().appendRow(
+       [d.timestamp,d.age,d.city,d.freq,d.budget,d.group,d.prio,
+        d.task1,d.task2,d.task3,d.task4,d.task5,d.task6,d.choices]
+     );
+     return ContentService.createTextOutput('ok');
+   }
+   function doGet(){return ContentService.createTextOutput('live');}
+
+   Deploy → New deployment → Web App → Execute as Me → Anyone → Deploy → COPY URL
+
+3. PASTE URL
+   Find:    const GAS_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL';
+   Replace: const GAS_URL = 'https://script.google.com/macros/s/YOUR_ID/exec';
+
+4. HOST FREE
+   GITHUB PAGES: github.com → new repo "mm-survey" → upload as index.html
+   → Settings → Pages → deploy from main → live at yourusername.github.io/mm-survey/
+
+   NETLIFY: netlify.com → drag-drop this file → instant URL
+
+5. SHARE
+   Instagram bio link, X/Twitter post, LinkedIn, WhatsApp travel groups,
+   Reddit: r/Uttarakhand r/IndiaTravel r/glamping r/birdwatching
+══════════════════════════════════════════════════════
+-->
+</body>
+</html>
